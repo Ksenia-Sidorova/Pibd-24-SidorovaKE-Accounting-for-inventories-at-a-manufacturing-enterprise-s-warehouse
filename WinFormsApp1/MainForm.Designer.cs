@@ -25,6 +25,7 @@
             SkladskiiOperacii = new ToolStripMenuItem();
             Zaavki = new ToolStripMenuItem();
             Otchet = new ToolStripMenuItem();
+            нормыРасходаToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -60,7 +61,7 @@
             // 
             // Operacia
             // 
-            Operacia.DropDownItems.AddRange(new ToolStripItem[] { SkladskiiOperacii, Zaavki });
+            Operacia.DropDownItems.AddRange(new ToolStripItem[] { SkladskiiOperacii, Zaavki, нормыРасходаToolStripMenuItem });
             Operacia.Name = "Operacia";
             Operacia.Size = new Size(75, 20);
             Operacia.Text = "Операции";
@@ -84,6 +85,13 @@
             Otchet.Name = "Otchet";
             Otchet.Size = new Size(60, 20);
             Otchet.Text = "Отчеты";
+            // 
+            // нормыРасходаToolStripMenuItem
+            // 
+            нормыРасходаToolStripMenuItem.Name = "нормыРасходаToolStripMenuItem";
+            нормыРасходаToolStripMenuItem.Size = new Size(189, 22);
+            нормыРасходаToolStripMenuItem.Text = "Нормы расхода";
+            нормыРасходаToolStripMenuItem.Click += NormaRashodovMenu_Click;
             // 
             // MainForm
             // 
@@ -110,5 +118,6 @@
         private ToolStripMenuItem SkladskiiOperacii;
         private ToolStripMenuItem Zaavki;
         private ToolStripMenuItem Otchet;
+        private ToolStripMenuItem нормыРасходаToolStripMenuItem;
     }
 }
