@@ -5,7 +5,7 @@ namespace WinFormsApp1
 {
     public class DataContext : DbContext
     {
-        public DbSet<Material> Materials { get; set; } = null!;
+        public DbSet<Material> Materials { get; set; } = null!; //описываю таблицы
         public DbSet<Product> Products { get; set; } = null!;
         public DbSet<NormaRashodov> NormyRashodov { get; set; } = null!;
         public DbSet<SkladOperation> SkladOperations { get; set; } = null!;
@@ -22,7 +22,7 @@ namespace WinFormsApp1
                 .HasKey(nr => new { nr.ProductId, nr.MaterialId });
 
             modelBuilder.Entity<NormaRashodov>()
-                .HasOne(nr => nr.Product)
+                .HasOne(nr => nr.Product)//настройка связей
                 .WithMany(p => p.NormyRashodov)
                 .HasForeignKey(nr => nr.ProductId);
 

@@ -21,12 +21,12 @@ namespace WinFormsApp1
                 .AddJsonFile("appsettings.json")
                 .Build();
 
-            Log.Logger = new LoggerConfiguration()
+            Log.Logger = new LoggerConfiguration() //подключаю логер
                 .ReadFrom.Configuration(configuration)
                 .CreateLogger();
 
             var loggerFactory = new LoggerFactory().AddSerilog(Log.Logger);
-            builder.RegisterInstance(loggerFactory).As<ILoggerFactory>().SingleInstance();
+            builder.RegisterInstance(loggerFactory).As<ILoggerFactory>().SingleInstance(); //регистрация в контейнер аутофэк
             builder.RegisterGeneric(typeof(Logger<>)).As(typeof(ILogger<>)).SingleInstance();
 
             // Регистрация DbContext

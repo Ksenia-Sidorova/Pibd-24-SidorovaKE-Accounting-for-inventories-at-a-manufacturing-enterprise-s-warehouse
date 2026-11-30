@@ -21,15 +21,15 @@ namespace WinFormsApp1.Repositories.Implementations
         public void Add(NormaRashodov item)
         {
             _logger.LogInformation("Добавление нормы расхода (транзакция): ProductId={ProductId}, MaterialId={MaterialId}", item.ProductId, item.MaterialId);
-            using var transaction = _context.Database.BeginTransaction();
-            try
+            using var transaction = _context.Database.BeginTransaction();//открываю транзакцию
+            try //добавл.запись в контекст в блоке тру
             {
                 _context.NormyRashodov.Add(item);
                 _context.SaveChanges();
                 transaction.Commit();
                 _logger.LogInformation("Транзакция успешно зафиксирована: норма расхода сохранена");
             }
-            catch (Exception ex)
+            catch (Exception ex) //если при сохранении ошибка(отмена операции)
             {
                 transaction.Rollback();
                 _logger.LogError(ex, "Ошибка при добавлении нормы расхода, транзакция отменена");

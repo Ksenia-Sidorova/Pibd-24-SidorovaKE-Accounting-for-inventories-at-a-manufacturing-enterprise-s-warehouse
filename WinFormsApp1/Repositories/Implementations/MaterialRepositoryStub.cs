@@ -10,7 +10,7 @@ namespace WinFormsApp1.Repositories.Implementations
     public class MaterialRepository : IMaterialRepository
     {
         private readonly DataContext _context;
-        private readonly ILogger<MaterialRepository> _logger;
+        private readonly ILogger<MaterialRepository> _logger; //внедряем ILogger
 
         public MaterialRepository(DataContext context, ILogger<MaterialRepository> logger)
         {
@@ -29,7 +29,7 @@ namespace WinFormsApp1.Repositories.Implementations
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Ошибка при добавлении материала");
+                _logger.LogError(ex, "Ошибка при добавлении материала"); //записывается сообщение при ошибке
                 throw;
             }
         }
