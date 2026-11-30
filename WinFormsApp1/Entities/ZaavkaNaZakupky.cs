@@ -1,18 +1,22 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace WinFormsApp1.Entities
 {
     public class ZaavkaNaZakupky
     {
-        public int Id { get; private set; }
-        public int MaterialId { get; private set; }
-        public int Quantity { get; private set; }
-        public DateTime DataSozdania { get; private set; }
-        public bool Zaverheno { get; private set; }
+        [Key]
+        public int Id { get; internal set; }
 
-        private ZaavkaNaZakupky() { }
+        public int MaterialId { get; internal set; }
+        public Material Material { get; internal set; } = null!;
 
-        // Статический метод для создания операции заявки с автоматической датой
+        public int Quantity { get; internal set; }
+        public DateTime DataSozdania { get; internal set; }
+        public bool Zaverheno { get; internal set; }
+
+        protected ZaavkaNaZakupky() { }
+
         public static ZaavkaNaZakupky CreateOperation(int id, int materialId, int quantity)
         {
             if (quantity <= 0)
@@ -26,11 +30,6 @@ namespace WinFormsApp1.Entities
                 DataSozdania = DateTime.Now,
                 Zaverheno = false
             };
-        }
-
-        public void Complete()
-        {
-            Zaverheno = true;
         }
     }
 }
