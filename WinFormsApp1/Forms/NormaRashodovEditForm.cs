@@ -41,7 +41,7 @@ namespace WinFormsApp1.Forms
                     throw new Exception("Имеются незаполненные поля");
                 }
 
-                foreach (var item in items)
+                foreach (var item in items) //сохранение
                 {
                     _normaRepository.Add(item);
                 }
@@ -61,7 +61,7 @@ namespace WinFormsApp1.Forms
             var list = new List<NormaRashodov>();
             int productId = comboBoxProduct.SelectedValue != null ? Convert.ToInt32(comboBoxProduct.SelectedValue) : 0;
 
-            foreach (DataGridViewRow row in dataGridViewMaterials.Rows)
+            foreach (DataGridViewRow row in dataGridViewMaterials.Rows) //для ввода неск мат на 1 изд.
             {
                 if (row.Cells["ColumnMaterial"].Value == null || row.Cells["ColumnQuantity"].Value == null)
                 {

@@ -1,126 +1,112 @@
-﻿namespace WinFormsApp1.Forms
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace WinFormsApp1.Forms
 {
     partial class MaterialEditForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
+            lblName = new Label();
             txtName = new TextBox();
-            EdenicaIzm = new Label();
+            lblUnit = new Label();
             txtUnit = new TextBox();
-            MinOstatoksForm = new Label();
+            lblMinOstatok = new Label();
             txtMinOstatok = new TextBox();
+            lblStatus = new Label();
+            clbStatus = new CheckedListBox();
             btnSave = new Button();
+            btnCancel = new Button();
             SuspendLayout();
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(29, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(62, 15);
-            label1.TabIndex = 0;
-            label1.Text = "Название:";
-            // 
-            // txtName
-            // 
-            txtName.Location = new Point(29, 37);
+
+            lblName.AutoSize = true;
+            lblName.Location = new Point(25, 20);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(63, 15);
+            lblName.Text = "Название:";
+
+            txtName.Location = new Point(25, 40);
             txtName.Name = "txtName";
-            txtName.Size = new Size(100, 23);
-            txtName.TabIndex = 1;
-            // 
-            // EdenicaIzm
-            // 
-            EdenicaIzm.AutoSize = true;
-            EdenicaIzm.Location = new Point(164, 9);
-            EdenicaIzm.Name = "EdenicaIzm";
-            EdenicaIzm.Size = new Size(88, 15);
-            EdenicaIzm.TabIndex = 2;
-            EdenicaIzm.Text = "Ед. измерения:";
-            // 
-            // txtUnit
-            // 
-            txtUnit.Location = new Point(164, 37);
+            txtName.Size = new Size(320, 23);
+
+            lblUnit.AutoSize = true;
+            lblUnit.Location = new Point(25, 75);
+            lblUnit.Name = "lblUnit";
+            lblUnit.Size = new Size(122, 15);
+            lblUnit.Text = "Единица измерения:";
+
+            txtUnit.Location = new Point(25, 95);
             txtUnit.Name = "txtUnit";
-            txtUnit.Size = new Size(100, 23);
-            txtUnit.TabIndex = 3;
-            // 
-            // MinOstatoksForm
-            // 
-            MinOstatoksForm.AutoSize = true;
-            MinOstatoksForm.Location = new Point(298, 9);
-            MinOstatoksForm.Name = "MinOstatoksForm";
-            MinOstatoksForm.Size = new Size(83, 15);
-            MinOstatoksForm.TabIndex = 4;
-            MinOstatoksForm.Text = "Мин. остаток:";
-            // 
-            // txtMinOstatok
-            // 
-            txtMinOstatok.Location = new Point(298, 37);
+            txtUnit.Size = new Size(320, 23);
+
+            lblMinOstatok.AutoSize = true;
+            lblMinOstatok.Location = new Point(25, 130);
+            lblMinOstatok.Name = "lblMinOstatok";
+            lblMinOstatok.Size = new Size(141, 15);
+            lblMinOstatok.Text = "Минимальный остаток:";
+
+            txtMinOstatok.Location = new Point(25, 150);
             txtMinOstatok.Name = "txtMinOstatok";
-            txtMinOstatok.Size = new Size(100, 23);
-            txtMinOstatok.TabIndex = 5;
-            // 
-            // btnSave
-            // 
-            btnSave.Location = new Point(424, 37);
+            txtMinOstatok.Size = new Size(320, 23);
+
+            lblStatus.AutoSize = true;
+            lblStatus.Location = new Point(25, 185);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(116, 15);
+            lblStatus.Text = "Статус материала:";
+
+            clbStatus.FormattingEnabled = true;
+            clbStatus.Location = new Point(25, 205);
+            clbStatus.Name = "clbStatus";
+            clbStatus.Size = new Size(320, 94);
+
+            btnSave.Location = new Point(45, 315);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(75, 23);
-            btnSave.TabIndex = 6;
+            btnSave.Size = new Size(110, 30);
             btnSave.Text = "Сохранить";
-            btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;
-            // 
-            // MaterialEditForm
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+
+            btnCancel.Location = new Point(205, 315);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(110, 30);
+            btnCancel.Text = "Отмена";
+            btnCancel.Click += btnCancel_Click;
+
+            ClientSize = new Size(370, 365);
+            Controls.Add(btnCancel);
             Controls.Add(btnSave);
+            Controls.Add(clbStatus);
+            Controls.Add(lblStatus);
             Controls.Add(txtMinOstatok);
-            Controls.Add(MinOstatoksForm);
+            Controls.Add(lblMinOstatok);
             Controls.Add(txtUnit);
-            Controls.Add(EdenicaIzm);
+            Controls.Add(lblUnit);
             Controls.Add(txtName);
-            Controls.Add(label1);
+            Controls.Add(lblName);
             Name = "MaterialEditForm";
-            Text = "Параметры материала";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Материал";
             ResumeLayout(false);
             PerformLayout();
         }
 
-        #endregion
-
-        private Label label1;
+        private Label lblName;
         private TextBox txtName;
-        private Label EdenicaIzm;
+        private Label lblUnit;
         private TextBox txtUnit;
-        private Label MinOstatoksForm;
+        private Label lblMinOstatok;
         private TextBox txtMinOstatok;
+        private Label lblStatus;
+        private CheckedListBox clbStatus;
         private Button btnSave;
+        private Button btnCancel;
     }
 }

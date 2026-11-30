@@ -3,7 +3,7 @@ using WinFormsApp1.Entities;
 
 namespace WinFormsApp1.Repositories
 {
-    public interface IMaterialRepository
+    public interface IMaterialRepository //список правил
     {
         void Add(Material material);
         IEnumerable<Material> GetAll();

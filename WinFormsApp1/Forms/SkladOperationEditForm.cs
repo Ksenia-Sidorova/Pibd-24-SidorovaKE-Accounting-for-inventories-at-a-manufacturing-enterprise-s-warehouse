@@ -23,7 +23,7 @@ namespace WinFormsApp1.Forms
             cmbMaterial.DisplayMember = "Name";
             cmbMaterial.ValueMember = "ID";
 
-            cmbType.DataSource = Enum.GetValues(typeof(OperationType));
+            cmbType.DataSource = Enum.GetValues(typeof(OperationType)); //перечесление обычное
         }
 
         private void btnSave_Click(object sender, EventArgs e)
