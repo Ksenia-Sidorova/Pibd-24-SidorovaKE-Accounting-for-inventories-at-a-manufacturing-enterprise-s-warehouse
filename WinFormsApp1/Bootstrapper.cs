@@ -52,7 +52,19 @@ namespace WinFormsApp1
             builder.RegisterType<NormaRashodovForm>().AsSelf();
             builder.RegisterType<NormaRashodovEditForm>().AsSelf();
 
-            return builder.Build();
-        }
+			var container = builder.Build();
+
+			// Автоматическое создание БД и таблиц при запуске
+			using (var scope = container.BeginLifetimeScope())
+			{
+				var db = scope.Resolve<DataContext>();
+				db.Database.EnsureCreated();
+			}
+
+			return container;
+
+
+
+		}
     }
 }
