@@ -4,13 +4,16 @@ namespace WinFormsApp1.Entities
 {
     public class NormaRashodov
     {
-        public int ProductId { get; private set; }
-        public int MaterialId { get; private set; }
-        public decimal QuantityNaEdinicy { get; private set; }
+        public int ProductId { get; internal set; }
+        public Product Product { get; internal set; } = null!;
 
-        private NormaRashodov() { }
+        public int MaterialId { get; internal set; }
+        public Material Material { get; internal set; } = null!;
 
-        // Статический метод для создания записи связи многие-ко-многим
+        public decimal QuantityNaEdinicy { get; internal set; }
+
+        protected NormaRashodov() { }
+
         public static NormaRashodov CreateOperation(int productId, int materialId, decimal quantityNaEdinicy)
         {
             if (quantityNaEdinicy <= 0)

@@ -1,21 +1,28 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace WinFormsApp1.Entities
 {
     public class Product
     {
-        public int ID { get; private set; }
-        public string Name { get; private set; } = string.Empty;
-        public string Unit { get; private set; } = string.Empty;
+        [Key]
+        public int ID { get; internal set; }
 
-        private Product() { }
+        [Required]
+        public string Name { get; internal set; } = string.Empty;
 
-        // Статический метод для создания сущности с защитой от null (по методичке)
+        [Required]
+        public string Unit { get; internal set; } = string.Empty;
+
+        public ICollection<NormaRashodov> NormyRashodov { get; internal set; } = new List<NormaRashodov>();
+
+        protected Product() { }
+
         public static Product CreateEntity(int id, string name, string unit)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Название продукции не может быть пустым", nameof(name));
-
             if (string.IsNullOrWhiteSpace(unit))
                 throw new ArgumentException("Единица измерения не может быть пустой", nameof(unit));
 

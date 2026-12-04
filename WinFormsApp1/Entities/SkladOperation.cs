@@ -1,19 +1,23 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using WinFormsApp1.Entities.Enums;
 
 namespace WinFormsApp1.Entities
 {
     public class SkladOperation
     {
-        public int Id { get; private set; }
-        public int MaterialId { get; private set; }
-        public OperationType Type { get; private set; }
-        public int Quantity { get; private set; }
-        public DateTime Date { get; private set; }
+        [Key]
+        public int Id { get; internal set; }
 
-        private SkladOperation() { }
+        public int MaterialId { get; internal set; }
+        public Material Material { get; internal set; } = null!;
 
-        // Статический метод для создания операции с автоматической датой
+        public OperationType Type { get; internal set; }
+        public int Quantity { get; internal set; }
+        public DateTime Date { get; internal set; }
+
+        protected SkladOperation() { }
+
         public static SkladOperation CreateOperation(int id, int materialId, OperationType type, int quantity)
         {
             if (quantity <= 0)
