@@ -33,8 +33,16 @@ namespace WinFormsApp1.Forms
         private void LoadList()
         {
             dataGridViewData.DataSource = null;
-            dataGridViewData.DataSource = _repository.GetAll().ToList();
+            dataGridViewData.DataSource = _repository.GetAll()
+                .Select(nr => new
+                {
+                    Продукция = nr.Product?.Name,
+                    Материал = nr.Material?.Name,
+                    Количество = nr.QuantityNaEdinicy
+                })
+                .ToList();
         }
+
 
         private void buttonAdd_Click(object sender, EventArgs e)
         {
