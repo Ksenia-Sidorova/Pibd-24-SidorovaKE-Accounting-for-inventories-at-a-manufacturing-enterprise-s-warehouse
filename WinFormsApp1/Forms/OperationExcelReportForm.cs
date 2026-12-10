@@ -50,7 +50,7 @@ namespace WinFormsApp1.Forms
 
                 int materialId = Convert.ToInt32(cmbMaterial.SelectedValue);
 
-                if (_scope.Resolve<TableReport>().CreateTable(txtFilePath.Text, materialId, dtpStart.Value, dtpEnd.Value))
+                if (_scope.Resolve<TableReport>().CreateTable(txtFilePath.Text, materialId, dtpStart.Value, dtpEnd.Value)) //класс отчета получается через внедренный контейнер_scope
                 {
                     MessageBox.Show("Документ сформирован", "Формирование документа", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }

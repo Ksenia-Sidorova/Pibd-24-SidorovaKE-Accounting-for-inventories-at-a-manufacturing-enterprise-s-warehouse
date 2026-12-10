@@ -40,11 +40,11 @@ namespace WinFormsApp1.Reports
             if (data == null || data.Count == 0)
                 return this;
 
-            var chart = new Chart(ChartType.Pie2D);
-            var series = chart.SeriesCollection.AddSeries();
+            var chart = new Chart(ChartType.Pie2D); //создается обьект
+            var series = chart.SeriesCollection.AddSeries(); //передаются числовые значения
             series.Add(data.Select(x => x.Value).ToArray());
 
-            var xseries = chart.XValues.AddXSeries();
+            var xseries = chart.XValues.AddXSeries(); //предаются текстовые подписи
             xseries.Add(data.Select(x => x.Caption).ToArray());
 
             chart.DataLabel.Type = DataLabelType.Percent;
@@ -62,7 +62,7 @@ namespace WinFormsApp1.Reports
             chart.PlotArea.LineFormat.Width = 1;
             chart.PlotArea.LineFormat.Visible = true;
 
-            chart.TopArea.AddLegend();
+            chart.TopArea.AddLegend(); //добавляется легенда
 
             _document.LastSection.Add(chart);
             return this;

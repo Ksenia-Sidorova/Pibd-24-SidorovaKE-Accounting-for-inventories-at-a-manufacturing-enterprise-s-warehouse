@@ -133,7 +133,7 @@ namespace WinFormsApp1.Reports
         private static void GenerateStyle(WorkbookPart workbookPart)
         {
             var workbookStylesPart = workbookPart.AddNewPart<WorkbookStylesPart>();
-            workbookStylesPart.Stylesheet = new Stylesheet();
+            workbookStylesPart.Stylesheet = new Stylesheet(); //создается таблица стилей
 
             var fonts = new Fonts { Count = 2, KnownFonts = BooleanValue.FromBoolean(true) };
             fonts.Append(new DocumentFormat.OpenXml.Spreadsheet.Font(
@@ -163,7 +163,7 @@ namespace WinFormsApp1.Reports
                 new DiagonalBorder()));
             workbookStylesPart.Stylesheet.Append(borders);
 
-            var cellFormats = new CellFormats { Count = 4 };
+            var cellFormats = new CellFormats { Count = 4 }; //обьеденение в форматы ячеек(каждой ячейке присваивается номер формата
             // 0: Обычный без границ
             cellFormats.Append(new CellFormat { FormatId = 0, FontId = 0, BorderId = 0, FillId = 0, Alignment = new Alignment { Horizontal = HorizontalAlignmentValues.Left, Vertical = VerticalAlignmentValues.Center, WrapText = true } });
             // 1: Жирный без границ (Заголовок)
@@ -175,7 +175,7 @@ namespace WinFormsApp1.Reports
             workbookStylesPart.Stylesheet.Append(cellFormats);
         }
 
-        private enum StyleIndex
+        private enum StyleIndex //присваивается номер нужного
         {
             SimpleTextWithoutBorder = 0,
             BoldTextWithoutBorder = 1,

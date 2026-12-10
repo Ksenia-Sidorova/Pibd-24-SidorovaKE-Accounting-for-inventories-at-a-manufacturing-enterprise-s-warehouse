@@ -32,10 +32,11 @@ namespace WinFormsApp1.Reports
             try
             {
                 new ExcelBuilder(filePath)
-                    .AddHeader("Сводка движения и заявок по материалу", 0, 4)
-                    .AddParagraph($"Период: с {startDate:dd.MM.yyyy} по {endDate:dd.MM.yyyy}", 0)
-                    .AddTable([15, 15, 15, 15], GetData(materialId, startDate.Date, endDate.Date.AddDays(1).AddTicks(-1)))
-                    .Build();
+                .AddHeader("Сводка движения и заявок по материалу", 0, 4)
+                .AddParagraph($"Период: с {startDate:dd.MM.yyyy} по {endDate:dd.MM.yyyy}", 0)
+                .AddTable([25, 22, 25, 25], GetData(materialId, startDate.Date, endDate.Date.AddDays(1).AddTicks(-1)))
+                .Build();
+
 
                 _logger.LogInformation("Отчет Excel успешно сформирован: {FilePath}", filePath);
                 return true;

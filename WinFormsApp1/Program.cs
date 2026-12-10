@@ -11,9 +11,9 @@ namespace WinFormsApp1
         {
             ApplicationConfiguration.Initialize();
 
-            var container = Bootstrapper.Configure();
+            var container = Bootstrapper.Configure(); //собирается контейнер
 
-            var mainForm = container.Resolve<MainForm>();
+            var mainForm = container.Resolve<MainForm>(); //запуск главной формы
             Application.Run(mainForm);
         }
     }

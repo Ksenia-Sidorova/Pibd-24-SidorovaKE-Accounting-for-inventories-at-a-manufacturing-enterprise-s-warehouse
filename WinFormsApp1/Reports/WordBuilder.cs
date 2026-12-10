@@ -57,6 +57,7 @@ namespace WinFormsApp1.Reports
 
             var table = new Table();
             table.AppendChild(new TableProperties(
+                new TableWidth { Width = "5000", Type = TableWidthUnitValues.Pct },
                 new TableBorders(
                     new TopBorder { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 },
                     new BottomBorder { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 },
