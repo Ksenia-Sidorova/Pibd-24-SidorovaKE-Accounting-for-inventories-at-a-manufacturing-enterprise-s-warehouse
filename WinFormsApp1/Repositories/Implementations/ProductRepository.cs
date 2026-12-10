@@ -3,7 +3,7 @@ using WinFormsApp1.Entities;
 
 namespace WinFormsApp1.Repositories.Implementations
 {
-    public class ProductRepositoryStub : IProductRepository
+    public class ProductRepository : IProductRepository
     {
         public void Add(Product product) { }
         public void Delete(int id) { }

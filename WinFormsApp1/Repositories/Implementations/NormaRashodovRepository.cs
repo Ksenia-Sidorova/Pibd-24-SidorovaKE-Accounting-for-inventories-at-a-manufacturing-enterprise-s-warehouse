@@ -3,7 +3,7 @@ using WinFormsApp1.Entities;
 
 namespace WinFormsApp1.Repositories.Implementations
 {
-    public class NormaRashodovRepositoryStub : INormaRashodovRepository
+    public class NormaRashodovRepository : INormaRashodovRepository
     {
         public void Add(NormaRashodov norma) { }
         public IEnumerable<NormaRashodov> GetAll() => System.Array.Empty<NormaRashodov>();

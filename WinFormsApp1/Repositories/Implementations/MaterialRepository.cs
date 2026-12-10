@@ -4,7 +4,7 @@ using WinFormsApp1.Entities.Enums;
 
 namespace WinFormsApp1.Repositories.Implementations
 {
-    public class MaterialRepositoryStub : IMaterialRepository
+    public class MaterialRepository : IMaterialRepository
     {
         public void Add(Material material) { }
         public void Delete(int id) { }

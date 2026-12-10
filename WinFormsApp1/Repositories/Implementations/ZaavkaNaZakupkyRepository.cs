@@ -3,7 +3,7 @@ using WinFormsApp1.Entities;
 
 namespace WinFormsApp1.Repositories.Implementations
 {
-    public class ZaavkaNaZakupkyRepositoryStub : IZaavkaNaZakupkyRepository
+    public class ZaavkaNaZakupkyRepository : IZaavkaNaZakupkyRepository
     {
         public void Add(ZaavkaNaZakupky request) { }
         public IEnumerable<ZaavkaNaZakupky> GetAll() => System.Array.Empty<ZaavkaNaZakupky>();
