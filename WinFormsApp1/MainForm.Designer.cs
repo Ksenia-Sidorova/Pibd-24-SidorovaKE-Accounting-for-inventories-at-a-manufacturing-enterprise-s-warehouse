@@ -24,8 +24,11 @@
             Operacia = new ToolStripMenuItem();
             SkladskiiOperacii = new ToolStripMenuItem();
             Zaavki = new ToolStripMenuItem();
-            Otchet = new ToolStripMenuItem();
             нормыРасходаToolStripMenuItem = new ToolStripMenuItem();
+            Otchet = new ToolStripMenuItem();
+            WordToolStripMenuItem = new ToolStripMenuItem();
+            ExcelToolStripMenuItem = new ToolStripMenuItem();
+            PDFToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -80,18 +83,40 @@
             Zaavki.Text = "Заявки";
             Zaavki.Click += ZaavkiMenu_Click;
             // 
-            // Otchet
-            // 
-            Otchet.Name = "Otchet";
-            Otchet.Size = new Size(60, 20);
-            Otchet.Text = "Отчеты";
-            // 
             // нормыРасходаToolStripMenuItem
             // 
             нормыРасходаToolStripMenuItem.Name = "нормыРасходаToolStripMenuItem";
             нормыРасходаToolStripMenuItem.Size = new Size(189, 22);
             нормыРасходаToolStripMenuItem.Text = "Нормы расхода";
             нормыРасходаToolStripMenuItem.Click += NormaRashodovMenu_Click;
+            // 
+            // Otchet
+            // 
+            Otchet.DropDownItems.AddRange(new ToolStripItem[] { WordToolStripMenuItem, ExcelToolStripMenuItem, PDFToolStripMenuItem });
+            Otchet.Name = "Otchet";
+            Otchet.Size = new Size(60, 20);
+            Otchet.Text = "Отчеты";
+            // 
+            // WordToolStripMenuItem
+            // 
+            WordToolStripMenuItem.Name = "WordToolStripMenuItem";
+            WordToolStripMenuItem.Size = new Size(247, 22);
+            WordToolStripMenuItem.Text = "Выгрузка справочников (Word)";
+            WordToolStripMenuItem.Click += WordToolStripMenuItem_Click;
+            // 
+            // ExcelToolStripMenuItem
+            // 
+            ExcelToolStripMenuItem.Name = "ExcelToolStripMenuItem";
+            ExcelToolStripMenuItem.Size = new Size(247, 22);
+            ExcelToolStripMenuItem.Text = "Движение материала (Excel)";
+            ExcelToolStripMenuItem.Click += ExcelToolStripMenuItem_Click;
+            // 
+            // PDFToolStripMenuItem
+            // 
+            PDFToolStripMenuItem.Name = "PDFToolStripMenuItem";
+            PDFToolStripMenuItem.Size = new Size(247, 22);
+            PDFToolStripMenuItem.Text = "Распределение операций (PDF)";
+            PDFToolStripMenuItem.Click += PDFToolStripMenuItem_Click;
             // 
             // MainForm
             // 
@@ -119,5 +144,8 @@
         private ToolStripMenuItem Zaavki;
         private ToolStripMenuItem Otchet;
         private ToolStripMenuItem нормыРасходаToolStripMenuItem;
+        private ToolStripMenuItem WordToolStripMenuItem;
+        private ToolStripMenuItem ExcelToolStripMenuItem;
+        private ToolStripMenuItem PDFToolStripMenuItem;
     }
 }

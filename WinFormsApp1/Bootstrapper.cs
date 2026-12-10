@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Serilog;
 using WinFormsApp1.Forms;
+using WinFormsApp1.Reports;
 using WinFormsApp1.Repositories;
 using WinFormsApp1.Repositories.Implementations;
 
@@ -15,31 +16,34 @@ namespace WinFormsApp1
         {
             var builder = new ContainerBuilder();
 
-            // Настройка Serilog из appsettings.json
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile("appsettings.json")
                 .Build();
 
-            Log.Logger = new LoggerConfiguration() //подключаю логер
+            Log.Logger = new LoggerConfiguration()
                 .ReadFrom.Configuration(configuration)
                 .CreateLogger();
 
             var loggerFactory = new LoggerFactory().AddSerilog(Log.Logger);
-            builder.RegisterInstance(loggerFactory).As<ILoggerFactory>().SingleInstance(); //регистрация в контейнер аутофэк
+            builder.RegisterInstance(loggerFactory).As<ILoggerFactory>().SingleInstance();
             builder.RegisterGeneric(typeof(Logger<>)).As(typeof(ILogger<>)).SingleInstance();
 
-            // Регистрация DbContext
             builder.RegisterType<DataContext>().AsSelf().InstancePerDependency();
 
-            // Регистрация реальных репозиториев (вместо заглушек)
+            // Репозитории
             builder.RegisterType<MaterialRepository>().As<IMaterialRepository>();
             builder.RegisterType<ProductRepository>().As<IProductRepository>();
             builder.RegisterType<NormaRashodovRepository>().As<INormaRashodovRepository>();
             builder.RegisterType<SkladOperationRepository>().As<ISkladOperationRepository>();
             builder.RegisterType<ZaavkaNaZakupkyRepository>().As<IZaavkaNaZakupkyRepository>();
 
-            // Регистрация всех форм
+            // Классы отчетов (ЛР3)
+            builder.RegisterType<DocReport>().AsSelf();
+            builder.RegisterType<TableReport>().AsSelf();
+            builder.RegisterType<ChartReport>().AsSelf();
+
+            // Формы справочников и операций
             builder.RegisterType<MainForm>().AsSelf();
             builder.RegisterType<MaterialForm>().AsSelf();
             builder.RegisterType<MaterialEditForm>().AsSelf();
@@ -52,19 +56,12 @@ namespace WinFormsApp1
             builder.RegisterType<NormaRashodovForm>().AsSelf();
             builder.RegisterType<NormaRashodovEditForm>().AsSelf();
 
-			var container = builder.Build();
+            // Формы отчетов (ЛР3)
+            builder.RegisterType<DirectoryReportForm>().AsSelf();
+            builder.RegisterType<OperationExcelReportForm>().AsSelf();
+            builder.RegisterType<OperationPdfReportForm>().AsSelf();
 
-			// Автоматическое создание БД и таблиц при запуске
-			using (var scope = container.BeginLifetimeScope())
-			{
-				var db = scope.Resolve<DataContext>();
-				db.Database.EnsureCreated();
-			}
-
-			return container;
-
-
-
-		}
+            return builder.Build();
+        }
     }
 }

@@ -74,5 +74,20 @@ namespace WinFormsApp1
                 MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void WordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _scope.Resolve<DirectoryReportForm>().ShowDialog();
+        }
+
+        private void ExcelToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _scope.Resolve<OperationExcelReportForm>().ShowDialog();
+        }
+
+        private void PDFToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _scope.Resolve<OperationPdfReportForm>().ShowDialog();
+        }
     }
 }
